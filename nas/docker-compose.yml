@@ -1,0 +1,14 @@
+services:
+  kk-book:
+    build: .
+    image: kk-book:latest
+    container_name: kk-book
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./app:/app        # โค้ดโปรแกรม + ไฟล์โจทย์ + PDF ที่สร้าง (เก็บถาวรบน NAS)
+      - ./fonts:/fonts:ro # วาง THSarabunNew*.ttf ไว้ที่นี่
+    environment:
+      - PORT=8765
+      # - START_CMD=python3 server.py   # ตั้งเองถ้าตรวจหาอัตโนมัติไม่เจอ
+    restart: always       # กด "ปิดโปรแกรม" แล้วจะเปิดใหม่ให้เอง
